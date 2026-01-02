@@ -6,6 +6,21 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
 
+  let deferredPrompt:any;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+const installApp = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+  }
+};
+
+
   return (
     <>
       <div>
@@ -18,7 +33,10 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
+        <button onClick={() =>{
+           setCount((count) => count + 1)
+           installApp()
+           }}>
           count is {count}
         </button>
         <p>
@@ -28,6 +46,10 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
+
+
+
+
     </>
   )
 }
